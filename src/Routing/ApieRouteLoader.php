@@ -117,7 +117,7 @@ final class ApieRouteLoader extends Loader
                 $url = $routeDefinition->getUrl();
                 $placeholders = $url->getPlaceholders();
                 if (in_array('properties', $placeholders)) {
-                    $requirements['properties'] = '[a-zA-Z0-9]+(/[a-zA-Z0-9]+)*';
+                    $requirements['properties'] = '[a-zA-Z0-9_.@]+(/[@a-zA-Z0-9_.]+)*';
                 }
                 if (in_array('path', $placeholders)) {
                     $requirements['path'] = '.*';
@@ -149,7 +149,7 @@ final class ApieRouteLoader extends Loader
                 $url = $routeDefinition->getUrl();
                 $placeholders = $url->getPlaceholders();
                 if (in_array('properties', $placeholders)) {
-                    $requirements['properties'] = '[a-zA-Z0-9]+(/[a-zA-Z0-9]+)*';
+                    $requirements['properties'] = '[a-zA-Z0-9_.@]+(/[@a-zA-Z0-9_.]+)*';
                 }
                 if (in_array('path', $placeholders)) {
                     $requirements['path'] = '.*';

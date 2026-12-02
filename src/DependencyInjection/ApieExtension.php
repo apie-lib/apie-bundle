@@ -48,6 +48,7 @@ final class ApieExtension extends Extension
             'common.yaml',
             'cms.yaml',
             'html_builders.yaml',
+            'javascript_cdn.yaml',
             'serializer.yaml',
             'sf_cms.yaml',
         ],
@@ -124,6 +125,7 @@ final class ApieExtension extends Extension
             'faker.yaml',
         ],
         'enable_twig_template_layout_renderer' => [
+            'javascript_cdn.yaml',
             'twig_template_layout_renderer.yaml',
         ],
         'enable_typescript_client_builder' => [
