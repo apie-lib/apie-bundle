@@ -1,6 +1,7 @@
 <?php
 namespace Apie\ApieBundle\ContextBuilders;
 
+use Apie\Common\Session\FormStateStorage;
 use Apie\Core\Context\ApieContext;
 use Apie\Core\ContextBuilders\ContextBuilderInterface;
 use Apie\Core\ContextConstants;
@@ -11,7 +12,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 class SessionContextBuilder implements ContextBuilderInterface
 {
-    public function __construct(private readonly RequestStack $requestStack)
+    public function __construct(private readonly RequestStack $requestStack, private readonly FormStateStorage $formStateStorage = new FormStateStorage())
     {
     }
 
@@ -23,16 +24,16 @@ class SessionContextBuilder implements ContextBuilderInterface
             $context = $context->withContext(SessionInterface::class, $session);
             // TODO: move to its own context builder
             if ($context->getContext(RequestMethod::class, false) === RequestMethod::GET) {
-                $filledIn = $session->get('_filled_in', []);
+                $formState = $this->formStateStorage->load($session, FormStateStorage::createFormKey($request->getRequestUri()));
                 if ($context->hasContext(ContextConstants::DISPLAY_FORM)) {
                     $context = $context->withContext(
                         ContextConstants::RAW_CONTENTS,
-                        Utils::toArray($filledIn)
+                        Utils::toArray($formState['filled_in'])
                     );
                 }
                 $context = $context->withContext(
                     ContextConstants::VALIDATION_ERRORS,
-                    Utils::toArray($session->get('_validation_errors', []))
+                    Utils::toArray($formState['validation_errors'])
                 );
                 // TODO: unset from session
             }

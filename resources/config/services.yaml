@@ -19,7 +19,12 @@ services:
   Apie\ApieBundle\ContextBuilders\SessionContextBuilder:
     arguments:
       - '@request_stack'
+      - '@Apie\Common\Session\FormStateStorage'
     tags: [apie.core.context_builder]
+
+  Apie\Common\Session\FormStateStorage:
+    arguments:
+      - '%apie.cms.max_stored_form_states%'
 
   Apie\ApieBundle\ContextBuilders\CsrfTokenContextBuilder:
     arguments:
