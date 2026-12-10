@@ -638,6 +638,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -875,6 +887,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -1020,6 +1035,18 @@
                         }
                     },
                     {
+                        "name": "If-None-Match",
+                        "in": "header",
+                        "required": false,
+                        "explode": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
                         "name": "items_per_page",
                         "in": "query",
                         "schema": {
@@ -1103,6 +1130,9 @@
                                 }
                             }
                         }
+                    },
+                    "304": {
+                        "description": "Not Modified"
                     }
                 }
             }
@@ -1976,12 +2006,12 @@
             "AnimalIdentifier-get": {
                 "type": "string",
                 "format": "animalidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "AnimalIdentifier-nullable-post": {
                 "type": "string",
                 "format": "animalidentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
                 "nullable": true
             },
             "AnimalList-get": {
@@ -2910,24 +2940,24 @@
             "UserIdentifier-get": {
                 "type": "string",
                 "format": "useridentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "UserIdentifier-nullable-get": {
                 "type": "string",
                 "format": "useridentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
                 "nullable": true
             },
             "UserIdentifier-nullable-post": {
                 "type": "string",
                 "format": "useridentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$",
                 "nullable": true
             },
             "UserIdentifier-post": {
                 "type": "string",
                 "format": "useridentifier",
-                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
+                "pattern": "^[a-f0-9]{8}\\-[a-f0-9]{4}\\-4[a-f0-9]{3}\\-[a-f0-9]{4}\\-[a-f0-9]{12}$"
             },
             "ValidationException-get": {
                 "required": [

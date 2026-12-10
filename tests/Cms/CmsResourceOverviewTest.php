@@ -61,7 +61,7 @@ class CmsResourceOverviewTest extends TestCase
         );
         $response = $testItem->handle($request);
         $this->assertEquals(200, $response->getStatusCode());
-        $this->assertStringContainsString('ManyColumns overview', $response->getContent());
+        $this->assertStringContainsString('Many columns overview', $response->getContent());
         HtmlOutput::writeHtml(__METHOD__, $response->getContent());
     }
 
@@ -75,7 +75,7 @@ class CmsResourceOverviewTest extends TestCase
         );
         $response = $testItem->handle($request);
         $this->assertEquals(200, $response->getStatusCode());
-        $this->assertStringContainsString('ManyColumns overview', $response->getContent());
+        $this->assertStringContainsString('Many columns overview', $response->getContent());
         $this->assertStringNotContainsString('Shown', $response->getContent());
         HtmlOutput::writeHtml(__METHOD__, $response->getContent());
     }
@@ -91,7 +91,7 @@ class CmsResourceOverviewTest extends TestCase
         );
         $response = $testItem->handle($request);
         $this->assertEquals(200, $response->getStatusCode());
-        $this->assertStringContainsString('ManyColumns overview', $response->getContent());
+        $this->assertStringContainsString('Many columns overview', $response->getContent());
         HtmlOutput::writeHtml(__METHOD__, $response->getContent());
     }
 }
