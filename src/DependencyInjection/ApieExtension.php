@@ -105,6 +105,11 @@ final class ApieExtension extends Extension
             'schema_generator.yaml',
             'serializer.yaml',
         ],
+        'enable_oauth_server' => [
+            'common.yaml',
+            'oauth_server.yaml',
+            'serializer.yaml',
+        ],
         'enable_messenger' => [
             'sf_messenger.yaml',
         ],
@@ -169,6 +174,17 @@ final class ApieExtension extends Extension
         $container->setParameter('apie.ftp_server.public_ip', $config['ftp_server']['public_ip'] ?? '127.0.0.1');
         $container->setParameter('apie.ftp_server.passive_min_port', $config['ftp_server']['passive_min_port'] ?? '127.0.0.1');
         $container->setParameter('apie.ftp_server.passive_max_port', $config['ftp_server']['passive_max_port'] ?? '127.0.0.1');
+        $container->setParameter('apie.oauth_server.base_url', '/' . trim($config['oauth_server']['base_url'] ?? '/oauth', '/'));
+        $container->setParameter('apie.oauth_server.access_token_lifetime', $config['oauth_server']['access_token_lifetime'] ?? 3600);
+        $container->setParameter('apie.oauth_server.authorization_code_lifetime', $config['oauth_server']['authorization_code_lifetime'] ?? 60);
+        $container->setParameter('apie.oauth_server.add_to_openapi', $config['oauth_server']['add_to_openapi'] ?? true);
+        $container->setParameter(
+            'apie.oauth_server.swagger_client',
+            ($config['oauth_server']['swagger_client'] ?? true)
+                && ($config['oauth_server']['add_to_openapi'] ?? true)
+                && ($config['enable_rest_api'] ?? false)
+        );
+        $container->setParameter('apie.oauth_server.clients', $config['oauth_server']['clients'] ?? []);
         $container->setParameter('apie.graphql.base_url', rtrim($config['graphql']['base_url'] ?? 'graphql', '/'));
         $container->setParameter('apie.open_api.max_enum_size', $config['open_api']['max_enum_size'] ?? 100);
         $container->setParameter('apie.language_typehint', $config['language_typehint'] ?? null);

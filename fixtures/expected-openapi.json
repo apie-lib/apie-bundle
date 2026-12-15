@@ -3001,6 +3001,21 @@
             "BasicAuth": {
                 "type": "http",
                 "scheme": "basic"
+            },
+            "OAuth2": {
+                "type": "oauth2",
+                "description": "Log in with your Apie login methods.",
+                "flows": {
+                    "password": {
+                        "tokenUrl": "/default/oauth/token",
+                        "scopes": {}
+                    },
+                    "authorizationCode": {
+                        "authorizationUrl": "/default/oauth/authorize",
+                        "tokenUrl": "/default/oauth/token",
+                        "scopes": {}
+                    }
+                }
             }
         },
         "parameters": {
@@ -3054,7 +3069,10 @@
         {
             "BasicAuth": []
         },
-        []
+        [],
+        {
+            "OAuth2": []
+        }
     ],
     "tags": [
         {
