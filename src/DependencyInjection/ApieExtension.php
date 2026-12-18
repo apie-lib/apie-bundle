@@ -2,10 +2,12 @@
 namespace Apie\ApieBundle\DependencyInjection;
 
 use Apie\ApieBundle\Interfaces\ApieContextService;
+use Apie\ApieBundle\Security\OauthBearerAuthenticator;
 use Apie\CmsApiDropdownOption\DropdownOptionProvider\DropdownOptionProviderInterface;
 use Apie\Common\DependencyInjection\ApieConfigFileLocator;
 use Apie\Common\Interfaces\RouteDefinitionProviderInterface;
 use Apie\Common\Session\FormStateStorage;
+use Apie\Core\ContextBuilders\ContextBuilderFactory;
 use Apie\Core\ContextBuilders\ContextBuilderInterface;
 use Apie\Core\Datalayers\ApieDatalayer;
 use Apie\Core\FileStorage\InlineStorage;
@@ -18,11 +20,15 @@ use Apie\DoctrineEntityDatalayer\IndexStrategy\IndexStrategyInterface;
 use Apie\DoctrineEntityDatalayer\OrmBuilder;
 use Apie\Faker\Interfaces\ApieClassFaker;
 use Apie\HtmlBuilders\Interfaces\FormComponentProviderInterface;
+use Apie\OauthServer\Tokens\TokenService;
+use Psr\Log\LoggerInterface;
+use Symfony\Bridge\PsrHttpMessage\HttpMessageFactoryInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Extension\Extension;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\HttpFoundation\RequestMatcher\HeaderRequestMatcher;
 
 /**
  * Loads all services into symfony. Which services depend on the apie configuration set up.
@@ -177,6 +183,8 @@ final class ApieExtension extends Extension
         $container->setParameter('apie.oauth_server.base_url', '/' . trim($config['oauth_server']['base_url'] ?? '/oauth', '/'));
         $container->setParameter('apie.oauth_server.access_token_lifetime', $config['oauth_server']['access_token_lifetime'] ?? 3600);
         $container->setParameter('apie.oauth_server.authorization_code_lifetime', $config['oauth_server']['authorization_code_lifetime'] ?? 60);
+        $container->setParameter('apie.oauth_server.refresh_token_lifetime', $config['oauth_server']['refresh_token_lifetime'] ?? 2592000);
+        $container->setParameter('apie.oauth_server.private_key', $config['oauth_server']['private_key'] ?? null);
         $container->setParameter('apie.oauth_server.add_to_openapi', $config['oauth_server']['add_to_openapi'] ?? true);
         $container->setParameter(
             'apie.oauth_server.swagger_client',
@@ -188,6 +196,22 @@ final class ApieExtension extends Extension
         $container->setParameter('apie.graphql.base_url', rtrim($config['graphql']['base_url'] ?? 'graphql', '/'));
         $container->setParameter('apie.open_api.max_enum_size', $config['open_api']['max_enum_size'] ?? 100);
         $container->setParameter('apie.language_typehint', $config['language_typehint'] ?? null);
+
+        if (($config['enable_oauth_server'] ?? false) && ($config['enable_security'] ?? false)) {
+            $definition = new Definition(OauthBearerAuthenticator::class);
+            $definition->setArguments([
+                new Reference(TokenService::class),
+                new Reference(HttpMessageFactoryInterface::class),
+                new Reference(ContextBuilderFactory::class),
+                new Reference(LoggerInterface::class),
+            ]);
+            $container->setDefinition(OauthBearerAuthenticator::class, $definition);
+            // for a stateless firewall that only handles requests with an Authorization header.
+            $container->setDefinition(
+                OauthBearerAuthenticator::REQUEST_MATCHER_SERVICE,
+                new Definition(HeaderRequestMatcher::class, ['Authorization'])
+            );
+        }
 
         if (($config['enable_maker'] ?? false) && is_array($config['maker'] ?? null)) {
             $container->setParameter('apie.maker', $config['maker']);

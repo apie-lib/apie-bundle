@@ -3008,12 +3008,18 @@
                 "flows": {
                     "password": {
                         "tokenUrl": "/default/oauth/token",
-                        "scopes": {}
+                        "scopes": {
+                            "context:default": "Access to default",
+                            "openid": "OpenID Connect: also returns an id token"
+                        }
                     },
                     "authorizationCode": {
                         "authorizationUrl": "/default/oauth/authorize",
                         "tokenUrl": "/default/oauth/token",
-                        "scopes": {}
+                        "scopes": {
+                            "context:default": "Access to default",
+                            "openid": "OpenID Connect: also returns an id token"
+                        }
                     }
                 }
             }
